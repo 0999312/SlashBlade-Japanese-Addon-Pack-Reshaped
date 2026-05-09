@@ -3,7 +3,8 @@ package cn.mmf.slashblade_addon.specialattacks;
 import cn.mmf.slashblade_addon.entity.BlisteringSwordsEntity;
 import cn.mmf.slashblade_addon.registry.SBAEntitiesRegistry;
 import mods.flammpfeil.slashblade.capability.concentrationrank.CapabilityConcentrationRank;
-import mods.flammpfeil.slashblade.item.ItemSlashBlade;
+import mods.flammpfeil.slashblade.capability.concentrationrank.IConcentrationRank;
+import mods.flammpfeil.slashblade.capability.slashblade.BladeStateAccess;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,7 +15,7 @@ public class RapidBlisteringSwords
 {
     public static void doSlash(LivingEntity playerIn, boolean critical, double damage, float speed)
     {
-        int colorCode = playerIn.getMainHandItem().getCapability(ItemSlashBlade.BLADESTATE).map(state -> state.getColorCode()).orElse(0xFF3333FF);
+        int colorCode = BladeStateAccess.of(playerIn.getMainHandItem()).map(state -> state.getColorCode()).orElse(0xFF3333FF);
         doSlash(playerIn, colorCode, critical, damage, speed);
     }
 
@@ -22,16 +23,17 @@ public class RapidBlisteringSwords
     {
         if (playerIn.level().isClientSide()) return;
 
-        playerIn.getMainHandItem().getCapability(ItemSlashBlade.BLADESTATE).ifPresent((state) -> {
+        BladeStateAccess.of(playerIn.getMainHandItem()).ifPresent((state) -> {
 
             Level worldIn = playerIn.level();
 
-            int rank = playerIn.getCapability(CapabilityConcentrationRank.RANK_POINT).map(r -> r.getRank(worldIn.getGameTime()).level).orElse(0);
+            IConcentrationRank rankData = (IConcentrationRank)playerIn.getData(CapabilityConcentrationRank.RANK_POINT.get());
+            int rank = rankData.getRank(worldIn.getGameTime()).level;
             int count = 3 + rank;
 
             for (int i = 0; i < count; i++)
             {
-                BlisteringSwordsEntity ss = new BlisteringSwordsEntity(SBAEntitiesRegistry.BlisteringSwords, worldIn);
+                BlisteringSwordsEntity ss = new BlisteringSwordsEntity(SBAEntitiesRegistry.BlisteringSwords.get(), worldIn);
 
                 worldIn.addFreshEntity(ss);
 

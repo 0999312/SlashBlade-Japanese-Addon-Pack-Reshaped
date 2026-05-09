@@ -1,10 +1,11 @@
 package cn.mmf.slashblade_addon.specialattacks;
 
-import mods.flammpfeil.slashblade.SlashBlade;
-import mods.flammpfeil.slashblade.capability.concentrationrank.ConcentrationRankCapabilityProvider;
+import mods.flammpfeil.slashblade.RegistryEvents;
+import mods.flammpfeil.slashblade.capability.concentrationrank.CapabilityConcentrationRank;
+import mods.flammpfeil.slashblade.capability.concentrationrank.IConcentrationRank;
+import mods.flammpfeil.slashblade.capability.slashblade.BladeStateAccess;
 import mods.flammpfeil.slashblade.entity.EntitySlashEffect;
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
-import mods.flammpfeil.slashblade.item.ItemSlashBlade;
 import mods.flammpfeil.slashblade.util.KnockBacks;
 import mods.flammpfeil.slashblade.util.VectorHelper;
 import net.minecraft.core.particles.ParticleOptions;
@@ -48,15 +49,15 @@ public class FireSpiral {
 			return;
 		
 		ItemStack blade = living.getMainHandItem();
-        if(!blade.getCapability(ItemSlashBlade.BLADESTATE).isPresent())
+        if(!BladeStateAccess.of(blade).isPresent())
             return;
         float rot = living.getYRot() - 22.5F + yRot;
         
         SlashBladeEvent.DoSlashEvent event = new SlashBladeEvent.DoSlashEvent(blade,
-                blade.getCapability(ItemSlashBlade.BLADESTATE).orElseThrow(NullPointerException::new),
+                BladeStateAccess.of(blade).orElseThrow(),
                 living, roll, true, 1D, KnockBacks.cancel);
         event.setYRot(yRot);
-        if (MinecraftForge.EVENT_BUS.post(event))
+        if (((SlashBladeEvent.DoSlashEvent)NeoForge.EVENT_BUS.post(event)).isCanceled())
             return ;
 		
 		spawnParticle(ParticleTypes.SMALL_FLAME, living, 25, 2.0F);
@@ -68,7 +69,7 @@ public class FireSpiral {
 				.add(VectorHelper.getVectorForRotation(0, living.getViewYRot(0) + 90).scale(Vec3.ZERO.z))
 				.add(living.getLookAngle().scale(Vec3.ZERO.z));
 
-		EntitySlashEffect jc = new EntitySlashEffect(SlashBlade.RegistryEvents.SlashEffect, living.level()) {
+		EntitySlashEffect jc = new EntitySlashEffect(RegistryEvents.SlashEffect, living.level()) {
 
 			@Override
 			public SoundEvent getSlashSound() {
@@ -92,8 +93,7 @@ public class FireSpiral {
         jc.setKnockBack(event.getKnockback());
 
 		if (living != null)
-			living.getCapability(ConcentrationRankCapabilityProvider.RANK_POINT)
-					.ifPresent(rank -> jc.setRank(rank.getRankLevel(living.level().getGameTime())));
+			jc.setRank(((IConcentrationRank)living.getData(CapabilityConcentrationRank.RANK_POINT.get())).getRankLevel(living.level().getGameTime()));
 
 		living.level().addFreshEntity(jc);
 	}

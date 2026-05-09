@@ -31,13 +31,13 @@ public class SpiralEdgeSwordsEntity extends EntityAbstractSummonedSword
     }
 
     @Override
-    protected void defineSynchedData()
+    protected void defineSynchedData(SynchedEntityData.Builder builder)
     {
-        super.defineSynchedData();
+        super.defineSynchedData(builder);
 
-        this.entityData.define(IT_FIRED, false);
-        this.entityData.define(SPEED, 3.0f);
-        this.entityData.define(OFFSET, Vec3.ZERO.toVector3f());
+        builder.define(IT_FIRED, false);
+        builder.define(SPEED, 3.0f);
+        builder.define(OFFSET, Vec3.ZERO.toVector3f());
     }
 
     public void doFire() {
@@ -98,7 +98,7 @@ public class SpiralEdgeSwordsEntity extends EntityAbstractSummonedSword
         }
 
         this.setDeltaMovement(Vec3.ZERO);
-        if (canUpdate()) this.baseTick();
+        this.baseTick();
 
         faceEntityStandby();
 

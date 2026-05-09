@@ -13,7 +13,7 @@ public class GaleSwordsEntity extends BlisteringSwordsEntity {
 	}
 
 	public static GaleSwordsEntity createInstance(Level worldIn) {
-		return new GaleSwordsEntity(SBAEntitiesRegistry.GaleSwords, worldIn);
+		return new GaleSwordsEntity(SBAEntitiesRegistry.GaleSwords.get(), worldIn);
 	}
 
 	@Override

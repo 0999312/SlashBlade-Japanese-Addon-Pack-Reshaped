@@ -5,7 +5,7 @@ import mods.flammpfeil.slashblade.ability.StunManager;
 import mods.flammpfeil.slashblade.entity.EntityAbstractSummonedSword;
 import mods.flammpfeil.slashblade.entity.IShootable;
 import mods.flammpfeil.slashblade.entity.Projectile;
-import mods.flammpfeil.slashblade.item.ItemSlashBlade;
+import mods.flammpfeil.slashblade.capability.slashblade.BladeStateAccess;
 import mods.flammpfeil.slashblade.util.KnockBacks;
 import mods.flammpfeil.slashblade.util.RayTraceHelper;
 import mods.flammpfeil.slashblade.util.TargetSelector;
@@ -45,12 +45,12 @@ public class BlisteringSwordsEntity extends EntityAbstractSummonedSword {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
 
-		this.entityData.define(IT_FIRED, false);
-		this.entityData.define(SPEED, 3.0f);
-		this.entityData.define(OFFSET, Vec3.ZERO.toVector3f());
+		builder.define(IT_FIRED, false);
+		builder.define(SPEED, 3.0f);
+		builder.define(OFFSET, Vec3.ZERO.toVector3f());
 	}
 
 	public void doFire() {
@@ -105,7 +105,7 @@ public class BlisteringSwordsEntity extends EntityAbstractSummonedSword {
 			Level worldIn = sender.level();
 			Entity lockTarget = null;
 			if (sender instanceof LivingEntity) {
-				lockTarget = sender.getMainHandItem().getCapability(ItemSlashBlade.BLADESTATE)
+				lockTarget = BladeStateAccess.of(sender.getMainHandItem())
 						.filter(state -> state.getTargetEntity(worldIn) != null)
 						.map(state -> state.getTargetEntity(worldIn)).orElse(null);
 			}
@@ -151,8 +151,7 @@ public class BlisteringSwordsEntity extends EntityAbstractSummonedSword {
 		}
 
 		this.setDeltaMovement(Vec3.ZERO);
-		if (canUpdate())
-			this.baseTick();
+		this.baseTick();
 
 		faceEntityStandby();
 

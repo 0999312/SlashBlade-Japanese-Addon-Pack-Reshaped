@@ -2,9 +2,10 @@ package cn.mmf.slashblade_addon.specialattacks;
 
 import cn.mmf.slashblade_addon.entity.EntityWaterDrive;
 import cn.mmf.slashblade_addon.registry.SBAEntitiesRegistry;
-//import mods.flammpfeil.slashblade.capability.concentrationrank.ConcentrationRankCapabilityProvider;
+import mods.flammpfeil.slashblade.capability.concentrationrank.CapabilityConcentrationRank;
+import mods.flammpfeil.slashblade.capability.concentrationrank.IConcentrationRank;
+import mods.flammpfeil.slashblade.capability.slashblade.BladeStateAccess;
 import mods.flammpfeil.slashblade.entity.EntityDrive;
-import mods.flammpfeil.slashblade.item.ItemSlashBlade;
 import mods.flammpfeil.slashblade.util.KnockBacks;
 import mods.flammpfeil.slashblade.util.VectorHelper;
 import net.minecraft.core.particles.ParticleOptions;
@@ -25,7 +26,7 @@ public class WaterDrive {
 	public static EntityDrive doSlash(LivingEntity playerIn, float roll, int lifetime, Vec3 centerOffset,
 			boolean critical, double damage, KnockBacks knockback, float speed) {
 
-		int colorCode = playerIn.getMainHandItem().getCapability(ItemSlashBlade.BLADESTATE)
+		int colorCode = BladeStateAccess.of(playerIn.getMainHandItem())
 				.map(state -> state.getColorCode()).orElse(0xFF3333FF);
 
 		return doSlash(playerIn, roll, lifetime, colorCode, centerOffset, critical, damage, knockback, speed);
@@ -77,7 +78,7 @@ public class WaterDrive {
 		pos = pos.add(VectorHelper.getVectorForRotation(-90.0F, playerIn.getViewYRot(0)).scale(centerOffset.y))
 				.add(VectorHelper.getVectorForRotation(0, playerIn.getViewYRot(0) + 90).scale(centerOffset.z))
 				.add(lookAngle.scale(centerOffset.z));
-		EntityWaterDrive drive = new EntityWaterDrive(SBAEntitiesRegistry.WaterDrive, playerIn.level());
+		EntityWaterDrive drive = new EntityWaterDrive(SBAEntitiesRegistry.WaterDrive.get(), playerIn.level());
 
 		drive.setPos(pos.x, pos.y, pos.z);
 		drive.setDamage(damage);
@@ -94,8 +95,7 @@ public class WaterDrive {
 		drive.setLifetime(lifetime);
 
 		if (playerIn != null)
-			playerIn.getCapability(ConcentrationRankCapabilityProvider.RANK_POINT)
-					.ifPresent(rank -> drive.setRank(rank.getRankLevel(playerIn.level().getGameTime())));
+			drive.setRank(((IConcentrationRank)playerIn.getData(CapabilityConcentrationRank.RANK_POINT.get())).getRankLevel(playerIn.level().getGameTime()));
 
 		playerIn.level().addFreshEntity(drive);
 

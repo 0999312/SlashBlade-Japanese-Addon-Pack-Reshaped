@@ -30,7 +30,7 @@ public class LightingSwordEntity extends BlisteringSwordsEntity {
 	               lightningbolt.moveTo(Vec3.atBottomCenterOf(blockpos));
 	               lightningbolt.setCause(this.getOwner() instanceof ServerPlayer ? (ServerPlayer)this.getOwner() : null);
 	               this.level().addFreshEntity(lightningbolt);
-	               this.playSound(SoundEvents.TRIDENT_THUNDER, 5.0F, 1.0F);
+	               this.playSound(SoundEvents.TRIDENT_THUNDER.value(), 5.0F, 1.0F);
 	            }
 	         }
 		}

@@ -1,21 +1,23 @@
 package cn.mmf.slashblade_addon;
 
-import org.jetbrains.annotations.Nullable;
-
 import mods.flammpfeil.slashblade.SlashBlade;
-import mods.flammpfeil.slashblade.init.SBItems;
+import mods.flammpfeil.slashblade.registry.SlashBladeItems;
+import mods.flammpfeil.slashblade.registry.slashblade.SlashBladeDefinition;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
-import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.BasicItemListing;
 
 public class VillagerSlashBladeListing extends BasicItemListing {
 	private final ResourceLocation bladeName;
 	public VillagerSlashBladeListing(int emeralds, ResourceLocation bladeName, int maxTrades, int xp, float mult) {
-		super(emeralds, SBItems.slashblade.getDefaultInstance(), maxTrades, xp, mult);
+		super(emeralds, SlashBladeItems.SLASHBLADE.get().getDefaultInstance(), maxTrades, xp, mult);
 		this.bladeName = bladeName;
 	}
 	
@@ -24,10 +26,11 @@ public class VillagerSlashBladeListing extends BasicItemListing {
 	}
 
 	@Override
-	public @Nullable MerchantOffer getOffer(Entity entity, RandomSource random) {
-		Level level = entity.level();
-		ItemStack blade = SlashBlade.getSlashBladeDefinitionRegistry(level).get(this.getBladeName()).getBlade();
+	public MerchantOffer getOffer(Entity entity, RandomSource random) {
+		HolderLookup.Provider lookup = entity.level().getServer().registryAccess();
+		ResourceKey<SlashBladeDefinition> key = ResourceKey.create(SlashBladeDefinition.REGISTRY_KEY, this.getBladeName());
+		ItemStack blade = SlashBlade.getSlashBladeDefinitionRegistry(lookup).getOrThrow(key).value().getBlade(lookup);
 		
-		return new MerchantOffer(this.price, ItemStack.EMPTY, blade, maxTrades, xp, priceMult);
+		return new MerchantOffer(new ItemCost(Items.EMERALD, 1), blade, maxTrades, xp, priceMult);
 	}
 }

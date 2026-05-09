@@ -16,15 +16,16 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
-@EventBusSubscriber(value = Dist.CLIENT, bus = Bus.MOD)
+@EventBusSubscriber(value = Dist.CLIENT)
 public class SJAPClientHandler {
 	@SubscribeEvent
 	public static void doClientStuff(final FMLClientSetupEvent event) {
 		if (ModList.get().isLoaded("tofucraft")) {
-			ItemProperties.register(SBATofuCraftItems.getItem(SBATofuCraftItems.TOFUISHI_SLASHBLADE),
+			ItemProperties.register(SBATofuCraftItems.TOFUISHI_SLASHBLADE.get(),
 					ResourceLocation.fromNamespaceAndPath("slashblade", "user"), new ClampedItemPropertyFunction() {
 						@Override
 						public float unclampedCall(ItemStack p_174564_, @Nullable ClientLevel p_174565_,
@@ -33,7 +34,7 @@ public class SJAPClientHandler {
 							return 0;
 						}
 					});
-			ItemProperties.register(SBATofuCraftItems.getItem(SBATofuCraftItems.TOFUMETAL_SLASHBLADE),
+			ItemProperties.register(SBATofuCraftItems.TOFUMETAL_SLASHBLADE.get(),
 					ResourceLocation.fromNamespaceAndPath("slashblade", "user"), new ClampedItemPropertyFunction() {
 						@Override
 						public float unclampedCall(ItemStack p_174564_, @Nullable ClientLevel p_174565_,
@@ -42,7 +43,7 @@ public class SJAPClientHandler {
 							return 0;
 						}
 					});
-			ItemProperties.register(SBATofuCraftItems.getItem(SBATofuCraftItems.TOFUDIAMOND_SLASHBLADE),
+			ItemProperties.register(SBATofuCraftItems.TOFUDIAMOND_SLASHBLADE.get(),
 					ResourceLocation.fromNamespaceAndPath("slashblade", "user"), new ClampedItemPropertyFunction() {
 						@Override
 						public float unclampedCall(ItemStack p_174564_, @Nullable ClientLevel p_174565_,
@@ -55,11 +56,11 @@ public class SJAPClientHandler {
 	}
 
 	@SubscribeEvent
-	public static void Baked(final ModelEvent.ModifyBakingResult event) {
+	public static void Baked(final ModifyBakingResult event) {
 		if (ModList.get().isLoaded("tofucraft")) {
-			ClientHandler.bakeBlade(SBATofuCraftItems.getItem(SBATofuCraftItems.TOFUISHI_SLASHBLADE), event);
-			ClientHandler.bakeBlade(SBATofuCraftItems.getItem(SBATofuCraftItems.TOFUMETAL_SLASHBLADE), event);
-			ClientHandler.bakeBlade(SBATofuCraftItems.getItem(SBATofuCraftItems.TOFUDIAMOND_SLASHBLADE), event);
+			ClientHandler.bakeBlade(SBATofuCraftItems.TOFUISHI_SLASHBLADE.get(), event);
+			ClientHandler.bakeBlade(SBATofuCraftItems.TOFUMETAL_SLASHBLADE.get(), event);
+			ClientHandler.bakeBlade(SBATofuCraftItems.TOFUDIAMOND_SLASHBLADE.get(), event);
 		}
 
 	}
@@ -68,9 +69,9 @@ public class SJAPClientHandler {
 	public static void addCreative(BuildCreativeModeTabContentsEvent event) {
 		if (ModList.get().isLoaded("tofucraft")) {
 			if (event.getTabKey() == SlashBladeCreativeGroup.SLASHBLADE_GROUP.getKey()) {
-				event.accept(SBATofuCraftItems.getItem(SBATofuCraftItems.TOFUISHI_SLASHBLADE));
-				event.accept(SBATofuCraftItems.getItem(SBATofuCraftItems.TOFUMETAL_SLASHBLADE));
-				event.accept(SBATofuCraftItems.getItem(SBATofuCraftItems.TOFUDIAMOND_SLASHBLADE));
+				event.accept(SBATofuCraftItems.TOFUISHI_SLASHBLADE.get());
+				event.accept(SBATofuCraftItems.TOFUMETAL_SLASHBLADE.get());
+				event.accept(SBATofuCraftItems.TOFUDIAMOND_SLASHBLADE.get());
 			}
 		}
 	}

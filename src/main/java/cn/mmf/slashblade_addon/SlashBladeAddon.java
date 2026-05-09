@@ -16,7 +16,6 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.registries.RegisterEvent;
 
 import org.slf4j.Logger;
 
@@ -29,36 +28,33 @@ public class SlashBladeAddon {
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(this);
 
-        modBus.addListener(this::register);
         modBus.addListener(this::onRegisterRenderers);
 
+        SBAEntitiesRegistry.ENTITY_TYPES.register(modBus);
         SBASlashArtsRegistry.SLASH_ARTS.register(modBus);
         SBAComboStateRegistry.COMBO_STATES.register(modBus);
         SBASpecialEffectsRegistry.SPECIAL_EFFECT.register(modBus);
+
+        if (ModList.get().isLoaded("tofucraft")) {
+            SBATofuCraftItems.ITEMS.register(modBus);
+        }
     }
 
     public static ResourceLocation prefix(String path) {
-        return ResourceLocation.of(MODID, path);
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
 
     }
 
-    public void register(RegisterEvent event) {
-        if (ModList.get().isLoaded("tofucraft")) {
-            SBATofuCraftItems.register(event);
-        }
-        SBAEntitiesRegistry.register(event);
-    }
-
     public void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event)
     {
-        event.registerEntityRenderer(SBAEntitiesRegistry.BlisteringSwords, SummonedSwordRenderer::new);
-        event.registerEntityRenderer(SBAEntitiesRegistry.SpiralEdgeSwords, SummonedSwordRenderer::new);
-        event.registerEntityRenderer(SBAEntitiesRegistry.GaleSwords, SummonedSwordRenderer::new);
-        event.registerEntityRenderer(SBAEntitiesRegistry.LightingSwords, SummonedSwordRenderer::new);
-        event.registerEntityRenderer(SBAEntitiesRegistry.WaterDrive, DriveRenderer::new);
+        event.registerEntityRenderer(SBAEntitiesRegistry.BlisteringSwords.get(), SummonedSwordRenderer::new);
+        event.registerEntityRenderer(SBAEntitiesRegistry.SpiralEdgeSwords.get(), SummonedSwordRenderer::new);
+        event.registerEntityRenderer(SBAEntitiesRegistry.GaleSwords.get(), SummonedSwordRenderer::new);
+        event.registerEntityRenderer(SBAEntitiesRegistry.LightingSwords.get(), SummonedSwordRenderer::new);
+        event.registerEntityRenderer(SBAEntitiesRegistry.WaterDrive.get(), DriveRenderer::new);
     }
 
 }

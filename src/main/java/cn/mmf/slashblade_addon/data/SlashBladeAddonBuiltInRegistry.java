@@ -11,6 +11,8 @@ import mods.flammpfeil.slashblade.registry.slashblade.EnchantmentDefinition;
 import mods.flammpfeil.slashblade.registry.slashblade.PropertiesDefinition;
 import mods.flammpfeil.slashblade.registry.slashblade.RenderDefinition;
 import mods.flammpfeil.slashblade.registry.slashblade.SlashBladeDefinition;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -102,6 +104,7 @@ public class SlashBladeAddonBuiltInRegistry {
   
     
     public static void registerAll(BootstrapContext<SlashBladeDefinition> bootstrap) {
+    	HolderGetter<Enchantment> enchantLookup = bootstrap.lookup(Registries.ENCHANTMENT);
     	
     	//MURAKUMO
         bootstrap.register(MURAKUMO,
@@ -116,7 +119,7 @@ public class SlashBladeAddonBuiltInRegistry {
                      .slashArtsType(SlashArtsRegistry.SAKURA_END.getId())
                      .defaultSwordType(List.of(SwordType.BEWITCHED))
                      .maxDamage(80).build(), 
-                     List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.SMITE), 1))));
+                     List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SMITE), 1))));
     	
 		bootstrap.register(HF_MURASAMA, new SlashBladeDefinition(Energyblade.FORGE_ENERGY_BLADE.get().builtInRegistryHolder().key().location(),
 				SlashBladeAddon.prefix("hf_murasama"),
@@ -164,7 +167,7 @@ public class SlashBladeAddonBuiltInRegistry {
                      .maxDamage(45)
                      .slashArtsType(SlashArtsRegistry.CIRCLE_SLASH.getId())
                      .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                     List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.MOB_LOOTING), 1)))
+                     List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.LOOTING), 1)))
                 );
         
         bootstrap.register(KAMUY_WATER,
@@ -179,10 +182,10 @@ public class SlashBladeAddonBuiltInRegistry {
                      .maxDamage(50)
                      .slashArtsType(SBASlashArtsRegistry.WATER_DRIVE.getId())
                      .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                     List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.UNBREAKING), 3),
-                             new EnchantmentDefinition(getEnchantmentID(Enchantments.KNOCKBACK), 2),
-                             new EnchantmentDefinition(getEnchantmentID(Enchantments.MOB_LOOTING), 3),
-                             new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_PROTECTION), 1)))
+                     List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.UNBREAKING), 3),
+                             new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.KNOCKBACK), 2),
+                             new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.LOOTING), 3),
+                             new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_PROTECTION), 1)))
                 );
         
         bootstrap.register(KAMUY_LIGHTING,
@@ -198,9 +201,9 @@ public class SlashBladeAddonBuiltInRegistry {
                      .maxDamage(50)
                      .slashArtsType(SBASlashArtsRegistry.LIGHTING_SWORDS.getId())
                      .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                     List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.UNBREAKING), 3),
-                             new EnchantmentDefinition(getEnchantmentID(Enchantments.SMITE), 3),
-                             new EnchantmentDefinition(getEnchantmentID(Enchantments.FALL_PROTECTION), 1)))
+                     List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.UNBREAKING), 3),
+                             new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SMITE), 3),
+                             new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FEATHER_FALLING), 1)))
                 );
         
         bootstrap.register(KAMUY_FIRE,
@@ -216,10 +219,10 @@ public class SlashBladeAddonBuiltInRegistry {
                      .maxDamage(40)
                      .slashArtsType(SBASlashArtsRegistry.FIRE_SPIRAL.getId())
                      .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                     List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.UNBREAKING), 3),
-                             new EnchantmentDefinition(getEnchantmentID(Enchantments.BANE_OF_ARTHROPODS), 2),
-                             new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_PROTECTION), 1),
-                             new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_ASPECT), 1)))
+                     List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.UNBREAKING), 3),
+                             new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.BANE_OF_ARTHROPODS), 2),
+                             new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_PROTECTION), 1),
+                             new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_ASPECT), 1)))
                 );
     	
         // TERRA_BLADE removed - Botania compat removed per D-05
@@ -238,8 +241,8 @@ public class SlashBladeAddonBuiltInRegistry {
                      .slashArtsType(SlashArtsRegistry.DRIVE_HORIZONTAL.getId())
                      .addSpecialEffect(SBASpecialEffectsRegistry.BURST_DRIVE.getId())
                      .defaultSwordType(List.of(SwordType.BEWITCHED)).build(), 
-                     List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.UNBREAKING), 3),
-                             new EnchantmentDefinition(getEnchantmentID(Enchantments.POWER_ARROWS), 5)
+                     List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.UNBREAKING), 3),
+                             new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.POWER), 5)
                              )));
     	
     	//Laemmle
@@ -253,7 +256,7 @@ public class SlashBladeAddonBuiltInRegistry {
                      PropertiesDefinition.Builder.newInstance()
                      .baseAttackModifier(7.0F)
                      .maxDamage(80).build(), 
-                     List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.SHARPNESS), 3))));
+                     List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SHARPNESS), 3))));
     	
     	//Yukari
         bootstrap.register(YUKARI,
@@ -309,10 +312,10 @@ public class SlashBladeAddonBuiltInRegistry {
                 .maxDamage(45)
                 .slashArtsType(SlashArtsRegistry.DRIVE_HORIZONTAL.getId())
                 .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.UNBREAKING), 3),
-                    new EnchantmentDefinition(getEnchantmentID(Enchantments.SHARPNESS), 2),
-                    new EnchantmentDefinition(getEnchantmentID(Enchantments.SMITE), 1),
-                    new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_ASPECT), 1))));
+                List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.UNBREAKING), 3),
+                    new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SHARPNESS), 2),
+                    new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SMITE), 1),
+                    new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_ASPECT), 1))));
 
         bootstrap.register(NIHILEX,
            new SlashBladeDefinition(SlashBladeAddon.prefix("nihilex"),
@@ -326,12 +329,12 @@ public class SlashBladeAddonBuiltInRegistry {
                 .maxDamage(60)
                 .slashArtsType(SlashArtsRegistry.WAVE_EDGE.getId())
                 .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.UNBREAKING), 2),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.SHARPNESS), 3),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.SMITE), 2),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.BANE_OF_ARTHROPODS), 1),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_ASPECT), 2),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.MOB_LOOTING), 1))));
+                List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.UNBREAKING), 2),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SHARPNESS), 3),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SMITE), 2),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.BANE_OF_ARTHROPODS), 1),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_ASPECT), 2),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.LOOTING), 1))));
 
         bootstrap.register(NIHILUL,
            new SlashBladeDefinition(SlashBladeAddon.prefix("nihilul"),
@@ -345,12 +348,12 @@ public class SlashBladeAddonBuiltInRegistry {
                 .maxDamage(70)
                 .slashArtsType(SlashArtsRegistry.WAVE_EDGE.getId())
                 .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.UNBREAKING), 3),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.SHARPNESS), 5),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.SMITE), 3),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.BANE_OF_ARTHROPODS), 2),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_ASPECT), 2),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.MOB_LOOTING), 3))));
+                List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.UNBREAKING), 3),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SHARPNESS), 5),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SMITE), 3),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.BANE_OF_ARTHROPODS), 2),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_ASPECT), 2),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.LOOTING), 3))));
 
         bootstrap.register(CRIMSONCHERRY,
            new SlashBladeDefinition(SlashBladeAddon.prefix("crimsoncherry"),
@@ -364,10 +367,10 @@ public class SlashBladeAddonBuiltInRegistry {
                 .maxDamage(65)
                 .slashArtsType(SlashArtsRegistry.SAKURA_END.getId())
                 .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.SHARPNESS), 5),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.SMITE), 3),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.BANE_OF_ARTHROPODS), 3),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_ASPECT), 2))));
+                List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SHARPNESS), 5),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SMITE), 3),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.BANE_OF_ARTHROPODS), 3),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_ASPECT), 2))));
 
         bootstrap.register(NIHILBX,
            new SlashBladeDefinition(SlashBladeAddon.prefix("nihilbx"),
@@ -381,11 +384,11 @@ public class SlashBladeAddonBuiltInRegistry {
                 .maxDamage(240)
                 .slashArtsType(SlashArtsRegistry.SAKURA_END.getId())
                 .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.UNBREAKING), 3),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.SHARPNESS), 5),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.SMITE), 5),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.BANE_OF_ARTHROPODS), 5),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_ASPECT), 2))));
+                List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.UNBREAKING), 3),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SHARPNESS), 5),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SMITE), 5),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.BANE_OF_ARTHROPODS), 5),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_ASPECT), 2))));
 
         //WA
         bootstrap.register(KATANA,
@@ -437,8 +440,8 @@ public class SlashBladeAddonBuiltInRegistry {
                 .maxDamage(60)
                 .slashArtsType(SBASlashArtsRegistry.RAPID_BLISTERING_SWORDS.getId())
                 .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
-                List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.POWER_ARROWS), 3),
-                        new EnchantmentDefinition(getEnchantmentID(Enchantments.BLOCK_FORTUNE), 3))));
+                List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.POWER), 3),
+                        new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FORTUNE), 3))));
 
         bootstrap.register
         (
@@ -458,8 +461,8 @@ public class SlashBladeAddonBuiltInRegistry {
                 .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
                 List.of
                 (
-                    new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_ASPECT), 2),
-                    new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_PROTECTION), 1)
+                    new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_ASPECT), 2),
+                    new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.FIRE_PROTECTION), 1)
                 )
             )
         );
@@ -482,8 +485,8 @@ public class SlashBladeAddonBuiltInRegistry {
                 .defaultSwordType(List.of(SwordType.BEWITCHED)).build(),
                 List.of
                 (
-                    new EnchantmentDefinition(getEnchantmentID(Enchantments.THORNS), 1),
-                    new EnchantmentDefinition(getEnchantmentID(Enchantments.SMITE), 5)
+                    new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.THORNS), 1),
+                    new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SMITE), 5)
                 )
             )
         );
@@ -546,7 +549,7 @@ public class SlashBladeAddonBuiltInRegistry {
                 .defaultSwordType(List.of(SwordType.NONE)).build(),
                 List.of
                 (
-                    new EnchantmentDefinition(getEnchantmentID(Enchantments.UNBREAKING), 3)
+                    new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.UNBREAKING), 3)
                 )
             )
         );
@@ -601,7 +604,7 @@ public class SlashBladeAddonBuiltInRegistry {
         return ResourceKey.create(SlashBladeDefinition.REGISTRY_KEY, SlashBladeAddon.prefix(id));
     }
 
-    private static ResourceLocation getEnchantmentID(ResourceKey<Enchantment> enchantment) {
-        return enchantment.location();
+    private static Holder<Enchantment> getEnchantment(HolderGetter<Enchantment> lookup, ResourceKey<Enchantment> enchantment) {
+        return lookup.getOrThrow(enchantment);
     }
 }
