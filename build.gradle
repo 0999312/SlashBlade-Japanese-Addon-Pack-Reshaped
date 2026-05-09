@@ -47,18 +47,24 @@ runs {
 
 repositories {
     mavenCentral()
-    // Additional repositories (MMMaven, Modrinth, CurseMaven, KosmX, ModMaven)
-    // will be added in Plan 01-02
-    maven {
-        url "https://cursemaven.com"
-    }
+    // MMMaven - hosts SlashBlade and EnergyBlade
     maven {
         url = "https://raw.github.com/0999312/MMMaven/main/repository"
     }
+    // Modrinth Maven - hosts MMLib and TofuCraft
+    maven {
+        url = "https://api.modrinth.com/maven"
+    }
+    // CurseMaven - for CurseForge-only dependencies
+    maven {
+        url "https://cursemaven.com"
+    }
+    // ModMaven - fallback for JEI
     maven {
         name = "ModMaven"
         url = "https://modmaven.dev"
     }
+    // KosmX Maven - Player Animation Lib
     maven {
         name "KosmX's maven"
         url 'https://maven.kosmx.dev/'
@@ -67,8 +73,29 @@ repositories {
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
-    // Additional dependencies (SlashBlade, MMLib, EnergyBlade, etc.)
-    // will be added in Plan 01-02
+
+    // SlashBlade: Resharpened (Core API)
+    implementation "mods.flammpfeil.slashblade:SlashBlade_Resharped:2.0.2-1.21.1"
+
+    // MMLib (Mysterious Mountain Lib)
+    implementation "maven.modrinth:mmlib:1.2.14-1.21.1"
+
+    // EnergyBlade (HF blade compat)
+    implementation "cn.mmf.energyblade:energyblade:1.0.3-1.21.1"
+
+    // TofuCraft Reload (optional compat)
+    implementation "maven.modrinth:tofucraftreload:1.21.1-12.20.3.0"
+
+    // JEI - compile only API
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    // Player Animation Lib (runtime only)
+    runtimeOnly "dev.kosmx.player-anim:player-animation-lib:${player_anim_version}"
+
+    // Curios API (bauble/slot integration)
+    implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
