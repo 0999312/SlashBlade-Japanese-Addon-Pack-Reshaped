@@ -3,22 +3,22 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 2 — Registration
-status: ready
-last_updated: "2026-05-09T22:30:00.000Z"
+status: executing
+last_updated: "2026-05-09T21:00:00.000Z"
 progress:
   total_phases: 8
-  completed_phases: 1
-  total_plans: 2
+  completed_phases: 0
+  total_plans: 4
   completed_plans: 2
-  percent: 13
+  percent: 50
 ---
 
 # Project State
 
 **Project:** SlashBlade Japanese Addon Pack (Migration)
 **Current Phase:** 2 — Registration
-**Status:** Ready
-**Progress:** 13%
+**Status:** Executing (Plans 02-01 and 02-02 complete)
+**Progress:** 50%
 
 ## Phase Completion
 
@@ -27,14 +27,22 @@ progress:
   - Dependencies resolved for NeoForge 1.21.1
   - Java files updated with NeoForge imports
   - Botania compat removed
-  - Remaining compilation errors (SlashBlade 2.x API) deferred to Phase 2
+
+- **Phase 2 (Registration And Lifecycle):** ✅ Plans 02-01 and 02-02 complete
+  - All 4 registry files migrated to DeferredRegister/DeferredHolder
+  - Entity registration uses NeoForge DeferredRegister pattern
+  - ~100 compilation errors fixed across 21 files
+  - All capability patterns migrated to NeoForge Attachments/Data Components
+  - Event bus uses NeoForge.EVENT_BUS throughout
+  - Datagen files use 1.21 RecipeProvider / RecipeOutput API
+  - `./gradlew compileJava` succeeds with zero errors
 
 ## Project Reference
 
 See: `.planning/PROJECT.md` (updated 2026-05-09)
 
 **Core value:** All existing blades, slash arts, combos, and special effects work identically on NeoForge 1.21.1
-**Current focus:** Phase 2 — Registration
+**Current focus:** Phase 2 — Registration (next: Plans 02-03 and 02-04)
 
 ## Phases
 
@@ -42,7 +50,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-09)
 |-------|--------|-------|----------|
 | 0 | ○ Pending | 0/0 | 0% |
 | 1 | ✅ Complete | 2/2 | 100% |
-| 2 | ○ Pending | 0/0 | 0% |
+| 2 | ◐ In Progress | 2/4 | 50% |
 | 3 | ○ Pending | 0/0 | 0% |
 | 4 | ○ Pending | 0/0 | 0% |
 | 5 | ○ Pending | 0/0 | 0% |
@@ -61,7 +69,11 @@ See: `.planning/PROJECT.md` (updated 2026-05-09)
 | Remove Botania compat | D-05 from CONTEXT | ✅ Done (4 files deleted) |
 | FlatDir for Modrinth JARs | JDK 17 TLS workaround | ✅ Done (libs/) |
 | Gradle 8.14.3 | Required by NeoGradle 7.1.25 | ✅ Done |
+| RegistryObject → DeferredHolder | NeoForge 1.21.1 API change | ✅ All registries migrated |
+| BladeStateAccess replaces ItemSlashBlade.BLADESTATE | SlashBlade 2.x uses DataComponents | ✅ All usages migrated |
+| SBItems → SlashBladeItems | SlashBlade 2.x restructuring | ✅ All usages migrated |
+| RegistryEvents top-level class | SlashBlade 2.x extracted inner class | ✅ All usages migrated |
 
 ## Blockers
 
-None. Phase 1 completed with deferred SlashBlade 2.x API errors documented for Phase 2.
+None. Phase 2 plans 02-01 and 02-02 complete. Ready for Plans 02-03/02-04.
