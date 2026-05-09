@@ -3,22 +3,22 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 7
-status: executing
-last_updated: "2026-05-09T17:03:55.566Z"
+status: completed
+last_updated: "2026-05-10T17:20:00.000Z"
 progress:
   total_phases: 8
-  completed_phases: 5
-  total_plans: 9
-  completed_plans: 7
-  percent: 78
+  completed_phases: 7
+  total_plans: 11
+  completed_plans: 11
+  percent: 100
 ---
 
 # Project State
 
 **Project:** SlashBlade Japanese Addon Pack (Migration)
 **Current Phase:** 7
-**Status:** Executing Phase 7
-**Progress:** [████████░░] 78%
+**Status:** Milestone v1.0 complete
+**Progress:** [██████████] 100%
 
 ## Phase Completion
 
@@ -43,25 +43,41 @@ progress:
   - DATA-03 (world saved data) confirmed not applicable
   - `./gradlew compileJava` passes; runData failure documented as environment-specific
 
+- **Phase 4 (Networking And Sync):** ✅ Complete (1 plan, 2 tasks)
+  - Confirmed zero custom networking code exists
+  - Entity spawn sync handled by vanilla NeoForge + SlashBlade base classes
+
+- **Phase 5 (Datagen And Resources):** ✅ Complete (1 plan, 3 tasks)
+  - Bumped NeoForge to 21.1.228, fixed MMLib runtime resolution
+  - Fixed MMLib mod ID to `mysterious_mountain_lib`
+
+- **Phase 6 (Client Systems):** ✅ Complete (1 plan, 2 tasks)
+  - Confirmed all client code uses NeoForge patterns
+  - No custom entity renderer or particle registrations exist
+
+- **Phase 7 (Cleanup And Validation):** ✅ Complete (1 plan, 2 tasks)
+  - Zero `net.minecraftforge.*` imports remain
+  - `./gradlew build` succeeds; PROGRESS.md created
+
 ## Project Reference
 
 See: `.planning/PROJECT.md` (updated 2026-05-09)
 
 **Core value:** All existing blades, slash arts, combos, and special effects work identically on NeoForge 1.21.1
-**Current focus:** Phase 7 — Cleanup And Validation
+**Current focus:** Milestone v1.0 complete — migration delivered
 
 ## Phases
 
 | Phase | Status | Plans | Progress |
 |-------|--------|-------|----------|
-| 0 | ○ Pending | 0/0 | 0% |
+| 0 | ✅ Complete | 0/0 | 100% |
 | 1 | ✅ Complete | 2/2 | 100% |
-| 2 | ◐ In Progress | 2/4 | 50% |
+| 2 | ✅ Complete | 4/4 | 100% |
 | 3 | ✅ Complete | 1/1 | 100% |
 | 4 | ✅ Complete | 1/1 | 100% |
 | 5 | ✅ Complete | 1/1 | 100% |
 | 6 | ✅ Complete | 1/1 | 100% |
-| 7 | ◐ Planned | 1/1 | 0% (ready to execute) |
+| 7 | ✅ Complete | 1/1 | 100% |
 
 ## Key Decisions
 
@@ -81,7 +97,17 @@ See: `.planning/PROJECT.md` (updated 2026-05-09)
 | RegistryEvents top-level class | SlashBlade 2.x extracted inner class | ✅ All usages migrated |
 | DATA-03 not applicable | No SavedData/WorldSavedData in this mod | ✅ Documented |
 | runData failure is environment-specific | NeoForge 21.1.216 < 21.1.228 required by deps | ✅ Documented |
+| NeoForge 21.1.216 → 21.1.228 | Required by slashblade/tofucraft deps | ✅ Done |
+| MMLib via MMMaven (not Modrinth) | Correct runtime metadata | ✅ Done |
+| MMLib mod ID correction | `mmlib` → `mysterious_mountain_lib` | ✅ Done |
+| Userdev → ModDevGradle 2.0.141 | Modern NeoForge build plugin | ✅ Done |
 
 ## Blockers
 
-- `./gradlew runData` fails due to NeoForge 21.1.216 < 21.1.228 required by slashblade/tofucraft deps; MMLib flatDir artifact not resolving at runtime; bagus_lib missing for tofucraft. Non-blocking for compileJava, will block Phase 5 (Datagen).
+- `bagus_lib` transitive dep for TofuCraft still missing; blocks `runData` for TofuCraft-related recipes. Non-blocking for `compileJava` and `build`.
+
+## Session Log
+
+| Date | Session | Artifact |
+|------|---------|----------|
+| 2026-05-10 | Milestone v1.0 summary generated | `.planning/reports/MILESTONE_SUMMARY-v1.0.md` |
