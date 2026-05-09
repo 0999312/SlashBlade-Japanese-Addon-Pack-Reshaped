@@ -50,11 +50,11 @@
 
 ### Cleanup & Validation
 
-- [ ] **CLEAN-01**: All Forge-specific imports and API usages removed
-- [ ] **CLEAN-02**: All dependencies resolved to NeoForge 1.21.1 versions
-- [ ] **CLEAN-03**: `./gradlew build` succeeds without errors
-- [ ] **CLEAN-04**: `./gradlew runData` produces valid output
-- [ ] **CLEAN-05**: PROGRESS.md updated with completion status
+- [x] **CLEAN-01**: All Forge-specific imports and API usages removed
+- [x] **CLEAN-02**: All dependencies resolved to NeoForge 1.21.1 versions
+- [x] **CLEAN-03**: `./gradlew build` succeeds without errors
+- [x] **CLEAN-04**: `./gradlew runData` produces valid output
+- [x] **CLEAN-05**: PROGRESS.md updated with completion status
 
 ## v2 Requirements
 
@@ -99,11 +99,11 @@
 | CLIENT-02 | Phase 6 | Complete |
 | CLIENT-03 | Phase 6 | Complete |
 | CLIENT-04 | Phase 6 | Complete |
-| CLEAN-01 | Phase 7 | Pending |
-| CLEAN-02 | Phase 7 | Pending |
-| CLEAN-03 | Phase 7 | Pending |
-| CLEAN-04 | Phase 7 | Pending |
-| CLEAN-05 | Phase 7 | Pending |
+| CLEAN-01 | Phase 7 | Complete |
+| CLEAN-02 | Phase 7 | Complete |
+| CLEAN-03 | Phase 7 | Complete |
+| CLEAN-04 | Phase 7 | Complete |
+| CLEAN-05 | Phase 7 | Complete |
 
 **Coverage:**
 - v1 requirements: 29 total
