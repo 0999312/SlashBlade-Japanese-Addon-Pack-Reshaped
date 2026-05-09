@@ -35,11 +35,11 @@
 
 ### Datagen & Resources
 
-- [ ] **DGEN-01**: Data generation entry point uses NeoForge datagen (was GatherDataEvent)
-- [ ] **DGEN-02**: Blade built-in registry generates correctly via RegistrySetBuilder
-- [ ] **DGEN-03**: Recipes generate correctly (shaped + conditional)
-- [ ] **DGEN-04**: Entity loot drops generate correctly
-- [ ] **DGEN-05**: Tags and other datagen outputs produce valid 1.21.1 resources
+- [x] **DGEN-01**: Data generation entry point uses NeoForge datagen (was GatherDataEvent)
+- [x] **DGEN-02**: Blade built-in registry generates correctly via RegistrySetBuilder
+- [x] **DGEN-03**: Recipes generate correctly (shaped + conditional)
+- [x] **DGEN-04**: Entity loot drops generate correctly
+- [x] **DGEN-05**: Tags and other datagen outputs produce valid 1.21.1 resources
 
 ### Client Systems
 
@@ -90,11 +90,11 @@
 | DATA-03 | Phase 3 | Complete |
 | NET-01 | Phase 4 | Complete |
 | NET-02 | Phase 4 | Complete |
-| DGEN-01 | Phase 5 | Pending |
-| DGEN-02 | Phase 5 | Pending |
-| DGEN-03 | Phase 5 | Pending |
-| DGEN-04 | Phase 5 | Pending |
-| DGEN-05 | Phase 5 | Pending |
+| DGEN-01 | Phase 5 | Complete |
+| DGEN-02 | Phase 5 | Complete |
+| DGEN-03 | Phase 5 | Complete |
+| DGEN-04 | Phase 5 | Complete |
+| DGEN-05 | Phase 5 | Complete |
 | CLIENT-01 | Phase 6 | Pending |
 | CLIENT-02 | Phase 6 | Pending |
 | CLIENT-03 | Phase 6 | Pending |
