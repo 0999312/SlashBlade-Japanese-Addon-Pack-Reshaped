@@ -2,7 +2,7 @@ package cn.mmf.slashblade_addon.data;
 
 import cn.mmf.slashblade_addon.SlashBladeAddon;
 import mods.flammpfeil.slashblade.event.drop.EntityDropEntry;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 
@@ -11,11 +11,11 @@ public class SBAEntityDropRegistry {
 	
 	public static final ResourceKey<EntityDropEntry> GHAST_MURAKUMO = register("ghast_murakumo");
 
-	public static void registerAll(BootstapContext<EntityDropEntry> bootstrap) {
-		bootstrap.register(RAVEN_DARKRAVEN, new EntityDropEntry(new ResourceLocation("twilightforest", "raven"),
+	public static void registerAll(BootstrapContext<EntityDropEntry> bootstrap) {
+		bootstrap.register(RAVEN_DARKRAVEN, new EntityDropEntry(ResourceLocation.parse("twilightforest:raven"),
 				SlashBladeAddon.prefix("dark_raven"), 0.05F, true));
 		
-		bootstrap.register(GHAST_MURAKUMO, new EntityDropEntry(new ResourceLocation("twilightforest", "ur_ghast"),
+		bootstrap.register(GHAST_MURAKUMO, new EntityDropEntry(ResourceLocation.parse("twilightforest:ur_ghast"),
 				SlashBladeAddon.prefix("murakumo"), 1.00F, false));
 	}
 

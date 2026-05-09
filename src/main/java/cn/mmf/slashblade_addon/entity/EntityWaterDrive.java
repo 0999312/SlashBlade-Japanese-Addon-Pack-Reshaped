@@ -7,16 +7,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraftforge.network.PlayMessages;
 
 public class EntityWaterDrive extends EntityDrive {
 
 	public EntityWaterDrive(EntityType<? extends Projectile> entityTypeIn, Level worldIn) {
 		super(entityTypeIn, worldIn);
-	}
-	
-	public static EntityWaterDrive createInstance(PlayMessages.SpawnEntity packet, Level worldIn) {
-		return new EntityWaterDrive(SBAEntitiesRegistry.WaterDrive, worldIn);
 	}
 
 	@Override

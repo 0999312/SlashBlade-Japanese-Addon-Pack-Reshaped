@@ -23,7 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PlayMessages;
 import org.joml.Vector3f;
 
 import java.util.Optional;
@@ -43,10 +42,6 @@ public class BlisteringSwordsEntity extends EntityAbstractSummonedSword {
 		super(entityTypeIn, worldIn);
 
 		this.setPierce((byte) 5);
-	}
-
-	public static BlisteringSwordsEntity createInstance(PlayMessages.SpawnEntity packet, Level worldIn) {
-		return new BlisteringSwordsEntity(SBAEntitiesRegistry.BlisteringSwords, worldIn);
 	}
 
 	@Override

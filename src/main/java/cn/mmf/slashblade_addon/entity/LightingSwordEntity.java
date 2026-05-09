@@ -11,16 +11,11 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PlayMessages;
 
 public class LightingSwordEntity extends BlisteringSwordsEntity {
 
 	public LightingSwordEntity(EntityType<? extends Projectile> entityTypeIn, Level worldIn) {
 		super(entityTypeIn, worldIn);
-	}
-	
-	public static LightingSwordEntity createInstance(PlayMessages.SpawnEntity packet, Level worldIn) {
-		return new LightingSwordEntity(SBAEntitiesRegistry.LightingSwords, worldIn);
 	}
 	
 	@Override

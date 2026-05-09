@@ -2,7 +2,7 @@ package cn.mmf.slashblade_addon.specialattacks;
 
 import cn.mmf.slashblade_addon.entity.EntityWaterDrive;
 import cn.mmf.slashblade_addon.registry.SBAEntitiesRegistry;
-import mods.flammpfeil.slashblade.capability.concentrationrank.ConcentrationRankCapabilityProvider;
+//import mods.flammpfeil.slashblade.capability.concentrationrank.ConcentrationRankCapabilityProvider;
 import mods.flammpfeil.slashblade.entity.EntityDrive;
 import mods.flammpfeil.slashblade.item.ItemSlashBlade;
 import mods.flammpfeil.slashblade.util.KnockBacks;

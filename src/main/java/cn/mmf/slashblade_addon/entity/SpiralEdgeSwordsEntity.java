@@ -16,7 +16,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PlayMessages;
 import org.joml.Vector3f;
 
 public class SpiralEdgeSwordsEntity extends EntityAbstractSummonedSword
@@ -62,11 +61,6 @@ public class SpiralEdgeSwordsEntity extends EntityAbstractSummonedSword
     }
 
     public Vec3 getOffset() {return new Vec3(this.getEntityData().get(OFFSET));}
-
-    public static SpiralEdgeSwordsEntity createInstance(PlayMessages.SpawnEntity packet, Level worldIn)
-    {
-        return new SpiralEdgeSwordsEntity(SBAEntitiesRegistry.SpiralEdgeSwords, worldIn);
-    }
 
     @Override
     public void tick()

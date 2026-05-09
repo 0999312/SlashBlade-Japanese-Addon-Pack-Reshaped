@@ -13,14 +13,14 @@ import mods.flammpfeil.slashblade.init.DefaultResources;
 import mods.flammpfeil.slashblade.registry.combo.ComboState;
 import mods.flammpfeil.slashblade.util.AttackManager;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class SBAComboStateRegistry {
 	public static final DeferredRegister<ComboState> COMBO_STATES = DeferredRegister.create(ComboState.REGISTRY_KEY,
 			SlashBladeAddon.MODID);
 
-	public static final RegistryObject<ComboState> RAPID_BLISTERING_SWORDS = COMBO_STATES.register(
+	public static final DeferredHolder<ComboState, ComboState> RAPID_BLISTERING_SWORDS = COMBO_STATES.register(
 			"rapid_blistering_swords",
 			ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation)
@@ -31,7 +31,7 @@ public class SBAComboStateRegistry {
 							.put(3, (entityIn) -> RapidBlisteringSwords.doSlash(entityIn, false, 7, 2f)).build())
 					.addHitEffect(StunManager::setStun)::build);
 
-	public static final RegistryObject<ComboState> RAPID_BLISTERING_SWORDS_END = COMBO_STATES.register(
+	public static final DeferredHolder<ComboState, ComboState> RAPID_BLISTERING_SWORDS_END = COMBO_STATES.register(
 			"rapid_blistering_swords_end",
 			ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
@@ -40,7 +40,7 @@ public class SBAComboStateRegistry {
 							.put(0, AttackManager::playQuickSheathSoundAction).build())
 					.releaseAction(ComboState::releaseActionQuickCharge)::build);
 
-	public static final RegistryObject<ComboState> SPIRAL_EDGE = COMBO_STATES.register("spiral_edge",
+	public static final DeferredHolder<ComboState, ComboState> SPIRAL_EDGE = COMBO_STATES.register("spiral_edge",
 			ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation)
 					.next(ComboState.TimeoutNext.buildFromFrame(15, entity -> SlashBlade.prefix("none")))
@@ -52,7 +52,7 @@ public class SBAComboStateRegistry {
 							.put(7, (entityIn) -> SpiralEdge.doCircleSlash(entityIn, -30, -90)).build())
 					.addHitEffect(StunManager::setStun)::build);
 
-	public static final RegistryObject<ComboState> SPIRAL_EDGE_END = COMBO_STATES.register("spiral_edge_end",
+	public static final DeferredHolder<ComboState, ComboState> SPIRAL_EDGE_END = COMBO_STATES.register("spiral_edge_end",
 			ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
 					.nextOfTimeout(entity -> SlashBlade.prefix("none"))
@@ -60,7 +60,7 @@ public class SBAComboStateRegistry {
 							.put(0, AttackManager::playQuickSheathSoundAction).build())
 					.releaseAction(ComboState::releaseActionQuickCharge)::build);
 
-	public static final RegistryObject<ComboState> GALE_SWORDS = COMBO_STATES.register("gale_swords",
+	public static final DeferredHolder<ComboState, ComboState> GALE_SWORDS = COMBO_STATES.register("gale_swords",
 			ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation)
 					.next(ComboState.TimeoutNext.buildFromFrame(15, entity -> SlashBlade.prefix("none")))
@@ -70,7 +70,7 @@ public class SBAComboStateRegistry {
 							.put(3, (entityIn) -> GaleSwords.doSlash(entityIn, false, 7, 2f)).build())
 					.addHitEffect(StunManager::setStun)::build);
 
-	public static final RegistryObject<ComboState> GALE_SWORDS_END = COMBO_STATES.register("gale_swords_end",
+	public static final DeferredHolder<ComboState, ComboState> GALE_SWORDS_END = COMBO_STATES.register("gale_swords_end",
 			ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
 					.nextOfTimeout(entity -> SlashBlade.prefix("none"))
@@ -78,7 +78,7 @@ public class SBAComboStateRegistry {
 							.put(0, AttackManager::playQuickSheathSoundAction).build())
 					.releaseAction(ComboState::releaseActionQuickCharge)::build);
 	
-	public static final RegistryObject<ComboState> LIGHTING_SWORDS = COMBO_STATES.register("lighting_swords",
+	public static final DeferredHolder<ComboState, ComboState> LIGHTING_SWORDS = COMBO_STATES.register("lighting_swords",
 			ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation)
 					.next(ComboState.TimeoutNext.buildFromFrame(15, entity -> SlashBlade.prefix("none")))
@@ -88,7 +88,7 @@ public class SBAComboStateRegistry {
 							.put(3, (entityIn) -> LightingSwords.doSlash(entityIn, false, 7, 2f)).build())
 					.addHitEffect(StunManager::setStun)::build);
 
-	public static final RegistryObject<ComboState> LIGHTING_SWORDS_END = COMBO_STATES.register("lighting_swords_end",
+	public static final DeferredHolder<ComboState, ComboState> LIGHTING_SWORDS_END = COMBO_STATES.register("lighting_swords_end",
 			ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
 					.nextOfTimeout(entity -> SlashBlade.prefix("none"))
@@ -96,7 +96,7 @@ public class SBAComboStateRegistry {
 							.put(0, AttackManager::playQuickSheathSoundAction).build())
 					.releaseAction(ComboState::releaseActionQuickCharge)::build);
 	
-	public static final RegistryObject<ComboState> FIRE_SPIRAL = COMBO_STATES.register("fire_spiral",
+	public static final DeferredHolder<ComboState, ComboState> FIRE_SPIRAL = COMBO_STATES.register("fire_spiral",
 			ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation)
 					.next(ComboState.TimeoutNext.buildFromFrame(15, entity -> SlashBlade.prefix("none")))
@@ -108,7 +108,7 @@ public class SBAComboStateRegistry {
 							.put(7, (entityIn) -> FireSpiral.doCircleSlash(entityIn, -30, -90)).build())
 					.addHitEffect(StunManager::setStun)::build);
 
-	public static final RegistryObject<ComboState> FIRE_SPIRAL_END = COMBO_STATES.register("fire_spiral_end",
+	public static final DeferredHolder<ComboState, ComboState> FIRE_SPIRAL_END = COMBO_STATES.register("fire_spiral_end",
 			ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50)
 					.motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
 					.nextOfTimeout(entity -> SlashBlade.prefix("none"))
@@ -116,7 +116,7 @@ public class SBAComboStateRegistry {
 							.put(0, AttackManager::playQuickSheathSoundAction).build())
 					.releaseAction(ComboState::releaseActionQuickCharge)::build);
 	
-    public static final RegistryObject<ComboState> WATER_DRIVE = COMBO_STATES.register("water_drive", 
+    public static final DeferredHolder<ComboState, ComboState> WATER_DRIVE = COMBO_STATES.register("water_drive", 
         ComboState.Builder.newInstance()
             .startAndEnd(400, 459)
             .priority(50)
@@ -129,7 +129,7 @@ public class SBAComboStateRegistry {
             .addHitEffect(StunManager::setStun)
             ::build
     );
-    public static final RegistryObject<ComboState> DRIVE_VERTICALL_END = COMBO_STATES.register("water_drive_end", 
+    public static final DeferredHolder<ComboState, ComboState> DRIVE_VERTICALL_END = COMBO_STATES.register("water_drive_end", 
 			ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50)
 			.motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
 			.nextOfTimeout(entity -> SlashBlade.prefix("none"))

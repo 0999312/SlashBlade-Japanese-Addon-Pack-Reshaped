@@ -10,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.BasicItemListing;
+import net.neoforged.neoforge.common.BasicItemListing;
 
 public class VillagerSlashBladeListing extends BasicItemListing {
 	private final ResourceLocation bladeName;

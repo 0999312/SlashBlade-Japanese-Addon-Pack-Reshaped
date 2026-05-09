@@ -1,21 +1,20 @@
 package cn.mmf.slashblade_addon.compat;
 
-import cn.mmf.slashblade_addon.compat.botania.SBABotaniaCompat;
 import cn.mmf.slashblade_addon.registry.SBAComboStateRegistry;
 import mods.flammpfeil.slashblade.SlashBlade;
 import mods.flammpfeil.slashblade.compat.playerAnim.PlayerAnimationOverrider;
 import mods.flammpfeil.slashblade.compat.playerAnim.VmdAnimation;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 @EventBusSubscriber(bus = Bus.MOD, value = Dist.CLIENT)
 public class PlayerAnimationRegisterEvent {
-    private static final ResourceLocation MotionLocation = new ResourceLocation(SlashBlade.MODID,
+    private static final ResourceLocation MotionLocation = ResourceLocation.fromNamespaceAndPath(SlashBlade.MODID,
             "model/pa/player_motion.vmd");
     
 	@SubscribeEvent
@@ -34,11 +33,6 @@ public class PlayerAnimationRegisterEvent {
 					new VmdAnimation(MotionLocation, 400, 488, false));
 			PlayerAnimationOverrider.getInstance().getAnimation().put(SBAComboStateRegistry.FIRE_SPIRAL.getId(), 
 					new VmdAnimation(MotionLocation, 400, 488, false));
-			
-			if(ModList.get().isLoaded("botania")) {
-				PlayerAnimationOverrider.getInstance().getAnimation().put(SBABotaniaCompat.BLISTERING_TERRA_SWORDS.getId(), 
-						new VmdAnimation(MotionLocation, 400, 488, false));
-			}
 		}
 	}
 }

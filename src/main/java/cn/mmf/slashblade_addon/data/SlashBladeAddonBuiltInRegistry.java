@@ -2,7 +2,6 @@ package cn.mmf.slashblade_addon.data;
 
 import cn.mmf.energyblade.Energyblade;
 import cn.mmf.slashblade_addon.SlashBladeAddon;
-import cn.mmf.slashblade_addon.compat.botania.SBABotaniaCompat;
 import cn.mmf.slashblade_addon.registry.SBASlashArtsRegistry;
 import cn.mmf.slashblade_addon.registry.SBASpecialEffectsRegistry;
 import mods.flammpfeil.slashblade.client.renderer.CarryType;
@@ -12,16 +11,16 @@ import mods.flammpfeil.slashblade.registry.slashblade.EnchantmentDefinition;
 import mods.flammpfeil.slashblade.registry.slashblade.PropertiesDefinition;
 import mods.flammpfeil.slashblade.registry.slashblade.RenderDefinition;
 import mods.flammpfeil.slashblade.registry.slashblade.SlashBladeDefinition;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.common.crafting.conditions.ItemExistsCondition;
-import net.minecraftforge.common.crafting.conditions.ModLoadedCondition;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ItemExistsCondition;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 import java.util.HashMap;
 import java.util.List;
@@ -102,7 +101,7 @@ public class SlashBladeAddonBuiltInRegistry {
 	}
   
     
-    public static void registerAll(BootstapContext<SlashBladeDefinition> bootstrap) {
+    public static void registerAll(BootstrapContext<SlashBladeDefinition> bootstrap) {
     	
     	//MURAKUMO
         bootstrap.register(MURAKUMO,
@@ -119,7 +118,7 @@ public class SlashBladeAddonBuiltInRegistry {
                      .maxDamage(80).build(), 
                      List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.SMITE), 1))));
     	
-		bootstrap.register(HF_MURASAMA, new SlashBladeDefinition(Energyblade.FORGE_ENERGY_BLADE.getId(),
+		bootstrap.register(HF_MURASAMA, new SlashBladeDefinition(Energyblade.FORGE_ENERGY_BLADE.get().builtInRegistryHolder().key().location(),
 				SlashBladeAddon.prefix("hf_murasama"),
 				RenderDefinition.Builder.newInstance()
 						.textureName(SlashBladeAddon.prefix("model/murasama/murasama.png"))
@@ -142,7 +141,7 @@ public class SlashBladeAddonBuiltInRegistry {
 						.slashArtsType(SBASlashArtsRegistry.RAPID_BLISTERING_SWORDS.getId()).build(),
 				List.of()));
 		
-		bootstrap.register(WANDERER_HF, new SlashBladeDefinition(Energyblade.FORGE_ENERGY_BLADE.getId(),
+		bootstrap.register(WANDERER_HF, new SlashBladeDefinition(Energyblade.FORGE_ENERGY_BLADE.get().builtInRegistryHolder().key().location(),
 				SlashBladeAddon.prefix("wanderer_hf"),
 				RenderDefinition.Builder.newInstance()
 						.textureName(SlashBladeAddon.prefix("model/wanderer/wanderer.png"))
@@ -223,24 +222,7 @@ public class SlashBladeAddonBuiltInRegistry {
                              new EnchantmentDefinition(getEnchantmentID(Enchantments.FIRE_ASPECT), 1)))
                 );
     	
-        bootstrap.register(TERRA_BLADE,
-                new SlashBladeDefinition(SlashBladeAddon.prefix("terra_blade"),
-                    RenderDefinition.Builder.newInstance()
-                    .textureName(SlashBladeAddon.prefix("model/terra/terra.png"))
-                    .modelName(SlashBladeAddon.prefix("model/terra/terra.obj"))
-                    .standbyRenderType(CarryType.RNINJA)
-                    .effectColor(3524113)
-                    .build(),
-                     PropertiesDefinition.Builder.newInstance()
-                     .baseAttackModifier(6.0F) 
-                     .maxDamage(60)
-                     .slashArtsType(SBABotaniaCompat.BLISTERING_TERRA_SWORDS_SA.getId())
-                     .addSpecialEffect(SBABotaniaCompat.MANA_BURST.getId())
-                     .addSpecialEffect(SBABotaniaCompat.MANA_REPAIR.getId())
-                     .defaultSwordType(List.of(SwordType.BEWITCHED)).build(), 
-                     List.of(new EnchantmentDefinition(getEnchantmentID(Enchantments.POWER_ARROWS), 1))));
-    	
-        addConditions(TERRA_BLADE, new ModLoadedCondition("botania"));
+        // TERRA_BLADE removed - Botania compat removed per D-05
         
     	//Kirisaya
         bootstrap.register(KIRISAYA,
@@ -610,16 +592,16 @@ public class SlashBladeAddonBuiltInRegistry {
             )
         );
         
-        addConditions(WANDERER_HF, new ItemExistsCondition(Energyblade.FORGE_ENERGY_BLADE.getId()));
+        addConditions(WANDERER_HF, new ItemExistsCondition(Energyblade.FORGE_ENERGY_BLADE.get().builtInRegistryHolder().key().location()));
         
-        addConditions(HF_MURASAMA, new ItemExistsCondition(Energyblade.FORGE_ENERGY_BLADE.getId()));
+        addConditions(HF_MURASAMA, new ItemExistsCondition(Energyblade.FORGE_ENERGY_BLADE.get().builtInRegistryHolder().key().location()));
     }
 
     private static ResourceKey<SlashBladeDefinition> register(String id) {
         return ResourceKey.create(SlashBladeDefinition.REGISTRY_KEY, SlashBladeAddon.prefix(id));
     }
 
-    private static ResourceLocation getEnchantmentID(Enchantment enchantment) {
-        return ForgeRegistries.ENCHANTMENTS.getKey(enchantment);
+    private static ResourceLocation getEnchantmentID(ResourceKey<Enchantment> enchantment) {
+        return enchantment.location();
     }
 }
