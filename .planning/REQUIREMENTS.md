@@ -1,0 +1,115 @@
+# Requirements: SlashBlade Japanese Addon Pack (Migration)
+
+**Defined:** 2026-05-09
+**Core Value:** All existing blades, slash arts, combos, and special effects work identically on NeoForge 1.21.1
+
+## v1 Requirements
+
+### Build & Entry
+
+- [ ] **BUILD-01**: Build system uses NeoGradle with NeoForge MDK (was ForgeGradle)
+- [ ] **BUILD-02**: Mod metadata uses `neoforge.mods.toml` (was `mods.toml`)
+- [ ] **BUILD-03**: Mod entry point `@Mod` annotated class compiles on NeoForge 1.21.1
+- [ ] **BUILD-04**: Project compiles with `./gradlew compileJava` on JDK 21
+
+### Registration & Lifecycle
+
+- [ ] **REG-01**: All DeferredRegister instances use NeoForge's `DeferredRegister` (same API but NeoForge variant)
+- [ ] **REG-02**: Custom registry entries (SlashArts, ComboStates, SpecialEffects) register correctly on NeoForge
+- [ ] **REG-03**: Entity types register via NeoForge DeferredRegister (was RegisterEvent)
+- [ ] **REG-04**: Creative tab registration updated for NeoForge
+- [ ] **EVENT-01**: Mod event bus subscriptions updated for NeoForge mod bus
+- [ ] **EVENT-02**: Forge event bus subscriptions updated for NeoForge game bus
+- [ ] **EVENT-03**: Lifecycle events (commonSetup, register) use NeoForge equivalents
+
+### Data & State
+
+- [ ] **DATA-01**: Capability-based features migrated to NeoForge Data Components
+- [ ] **DATA-02**: NBT persistence logic updated for NeoForge data component API
+- [ ] **DATA-03**: Saved data / world persistence migrated (if applicable)
+
+### Networking & Sync
+
+- [ ] **NET-01**: Custom packet handling migrated to NeoForge Payload system
+- [ ] **NET-02**: Entity spawn sync uses NeoForge entity registration patterns
+
+### Datagen & Resources
+
+- [ ] **DGEN-01**: Data generation entry point uses NeoForge datagen (was GatherDataEvent)
+- [ ] **DGEN-02**: Blade built-in registry generates correctly via RegistrySetBuilder
+- [ ] **DGEN-03**: Recipes generate correctly (shaped + conditional)
+- [ ] **DGEN-04**: Entity loot drops generate correctly
+- [ ] **DGEN-05**: Tags and other datagen outputs produce valid 1.21.1 resources
+
+### Client Systems
+
+- [ ] **CLIENT-01**: Client registration handler updated for NeoForge mod bus
+- [ ] **CLIENT-02**: Item model properties / model baking work on NeoForge
+- [ ] **CLIENT-03**: Entity renderers register via NeoForge client APIs
+- [ ] **CLIENT-04**: Particle registration updated for NeoForge
+
+### Cleanup & Validation
+
+- [ ] **CLEAN-01**: All Forge-specific imports and API usages removed
+- [ ] **CLEAN-02**: All dependencies resolved to NeoForge 1.21.1 versions
+- [ ] **CLEAN-03**: `./gradlew build` succeeds without errors
+- [ ] **CLEAN-04**: `./gradlew runData` produces valid output
+- [ ] **CLEAN-05**: PROGRESS.md updated with completion status
+
+## v2 Requirements
+
+(None — this is a one-shot migration with no deferred features.)
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Dual-version compat layer | Migration is one-way Forge→NeoForge, no backport |
+| New blade content or features | Migration only — no feature additions |
+| Overhaul of existing systems | Beyond what migration strictly requires |
+| CI/CD pipeline setup | Not part of migration scope |
+| New mod publishing workflow | Manual first migration, publish later |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| BUILD-01 | Phase 1 | Pending |
+| BUILD-02 | Phase 1 | Pending |
+| BUILD-03 | Phase 1 | Pending |
+| BUILD-04 | Phase 1 | Pending |
+| REG-01 | Phase 2 | Pending |
+| REG-02 | Phase 2 | Pending |
+| REG-03 | Phase 2 | Pending |
+| REG-04 | Phase 2 | Pending |
+| EVENT-01 | Phase 2 | Pending |
+| EVENT-02 | Phase 2 | Pending |
+| EVENT-03 | Phase 2 | Pending |
+| DATA-01 | Phase 3 | Pending |
+| DATA-02 | Phase 3 | Pending |
+| DATA-03 | Phase 3 | Pending |
+| NET-01 | Phase 4 | Pending |
+| NET-02 | Phase 4 | Pending |
+| DGEN-01 | Phase 5 | Pending |
+| DGEN-02 | Phase 5 | Pending |
+| DGEN-03 | Phase 5 | Pending |
+| DGEN-04 | Phase 5 | Pending |
+| DGEN-05 | Phase 5 | Pending |
+| CLIENT-01 | Phase 6 | Pending |
+| CLIENT-02 | Phase 6 | Pending |
+| CLIENT-03 | Phase 6 | Pending |
+| CLIENT-04 | Phase 6 | Pending |
+| CLEAN-01 | Phase 7 | Pending |
+| CLEAN-02 | Phase 7 | Pending |
+| CLEAN-03 | Phase 7 | Pending |
+| CLEAN-04 | Phase 7 | Pending |
+| CLEAN-05 | Phase 7 | Pending |
+
+**Coverage:**
+- v1 requirements: 29 total
+- Mapped to phases: 29
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-05-09*
+*Last updated: 2026-05-09 after initial definition*
