@@ -30,8 +30,8 @@
 
 ### Networking & Sync
 
-- [ ] **NET-01**: Custom packet handling migrated to NeoForge Payload system
-- [ ] **NET-02**: Entity spawn sync uses NeoForge entity registration patterns
+- [x] **NET-01**: Custom packet handling migrated to NeoForge Payload system
+- [x] **NET-02**: Entity spawn sync uses NeoForge entity registration patterns
 
 ### Datagen & Resources
 
@@ -88,8 +88,8 @@
 | DATA-01 | Phase 3 | Complete |
 | DATA-02 | Phase 3 | Complete |
 | DATA-03 | Phase 3 | Complete |
-| NET-01 | Phase 4 | Pending |
-| NET-02 | Phase 4 | Pending |
+| NET-01 | Phase 4 | Complete |
+| NET-02 | Phase 4 | Complete |
 | DGEN-01 | Phase 5 | Pending |
 | DGEN-02 | Phase 5 | Pending |
 | DGEN-03 | Phase 5 | Pending |
