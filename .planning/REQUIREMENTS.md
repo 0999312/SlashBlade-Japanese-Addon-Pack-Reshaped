@@ -24,9 +24,9 @@
 
 ### Data & State
 
-- [ ] **DATA-01**: Capability-based features migrated to NeoForge Data Components
-- [ ] **DATA-02**: NBT persistence logic updated for NeoForge data component API
-- [ ] **DATA-03**: Saved data / world persistence migrated (if applicable)
+- [x] **DATA-01**: Capability-based features migrated to NeoForge Data Components
+- [x] **DATA-02**: NBT persistence logic updated for NeoForge data component API
+- [x] **DATA-03**: Saved data / world persistence migrated (if applicable)
 
 ### Networking & Sync
 
@@ -85,9 +85,9 @@
 | EVENT-01 | Phase 2 | Pending |
 | EVENT-02 | Phase 2 | Pending |
 | EVENT-03 | Phase 2 | Pending |
-| DATA-01 | Phase 3 | Pending |
-| DATA-02 | Phase 3 | Pending |
-| DATA-03 | Phase 3 | Pending |
+| DATA-01 | Phase 3 | Complete |
+| DATA-02 | Phase 3 | Complete |
+| DATA-03 | Phase 3 | Complete |
 | NET-01 | Phase 4 | Pending |
 | NET-02 | Phase 4 | Pending |
 | DGEN-01 | Phase 5 | Pending |

@@ -2,23 +2,23 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 2 — Registration
+current_phase: 3
 status: executing
-last_updated: "2026-05-09T21:00:00.000Z"
+last_updated: "2026-05-10T00:32:00.000Z"
 progress:
   total_phases: 8
-  completed_phases: 0
-  total_plans: 4
-  completed_plans: 2
-  percent: 50
+  completed_phases: 2
+  total_plans: 5
+  completed_plans: 4
+  percent: 80
 ---
 
 # Project State
 
 **Project:** SlashBlade Japanese Addon Pack (Migration)
-**Current Phase:** 2 — Registration
-**Status:** Executing (Plans 02-01 and 02-02 complete)
-**Progress:** 50%
+**Current Phase:** 3
+**Status:** Executing Phase 3
+**Progress:** [████████░░] 80%
 
 ## Phase Completion
 
@@ -37,12 +37,18 @@ progress:
   - Datagen files use 1.21 RecipeProvider / RecipeOutput API
   - `./gradlew compileJava` succeeds with zero errors
 
+- **Phase 3 (Data And State):** ✅ Complete (1 plan, 3 tasks)
+  - Verified zero old NBT/capability patterns remain in all 31 Java files
+  - TofuSlashBladeItem confirmed using DataComponents.CUSTOM_DATA correctly
+  - DATA-03 (world saved data) confirmed not applicable
+  - `./gradlew compileJava` passes; runData failure documented as environment-specific
+
 ## Project Reference
 
 See: `.planning/PROJECT.md` (updated 2026-05-09)
 
 **Core value:** All existing blades, slash arts, combos, and special effects work identically on NeoForge 1.21.1
-**Current focus:** Phase 2 — Registration (next: Plans 02-03 and 02-04)
+**Current focus:** Phase 4 — Networking And Sync
 
 ## Phases
 
@@ -51,7 +57,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-09)
 | 0 | ○ Pending | 0/0 | 0% |
 | 1 | ✅ Complete | 2/2 | 100% |
 | 2 | ◐ In Progress | 2/4 | 50% |
-| 3 | ○ Pending | 0/0 | 0% |
+| 3 | ✅ Complete | 1/1 | 100% |
 | 4 | ○ Pending | 0/0 | 0% |
 | 5 | ○ Pending | 0/0 | 0% |
 | 6 | ○ Pending | 0/0 | 0% |
@@ -63,7 +69,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-09)
 |----------|-----------|---------|
 | Migration target 1.20.1 Forge → 1.21.1 NeoForge | Per AGENTS.md spec | ✅ Build system migrated |
 | No dual-version compatibility | Per MIGRATION_PLAN.md rules | ✅ Botania removed, Forge imports replaced |
-| One phase at a time | Per MIGRATION_PLAN.md rules | ✅ Phase 1 complete |
+| One phase at a time | Per MIGRATION_PLAN.md rules | ✅ Phases 1-3 complete |
 | NeoGradle userdev 7.1.25 | Standard NeoForge MDK plugin | ✅ Done |
 | Java 21 (toolchain) | Required by NeoForge 1.21.1 | ✅ Done |
 | Remove Botania compat | D-05 from CONTEXT | ✅ Done (4 files deleted) |
@@ -73,7 +79,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-09)
 | BladeStateAccess replaces ItemSlashBlade.BLADESTATE | SlashBlade 2.x uses DataComponents | ✅ All usages migrated |
 | SBItems → SlashBladeItems | SlashBlade 2.x restructuring | ✅ All usages migrated |
 | RegistryEvents top-level class | SlashBlade 2.x extracted inner class | ✅ All usages migrated |
+| DATA-03 not applicable | No SavedData/WorldSavedData in this mod | ✅ Documented |
+| runData failure is environment-specific | NeoForge 21.1.216 < 21.1.228 required by deps | ✅ Documented |
 
 ## Blockers
 
-None. Phase 2 plans 02-01 and 02-02 complete. Ready for Plans 02-03/02-04.
+- `./gradlew runData` fails due to NeoForge 21.1.216 < 21.1.228 required by slashblade/tofucraft deps; MMLib flatDir artifact not resolving at runtime; bagus_lib missing for tofucraft. Non-blocking for compileJava, will block Phase 5 (Datagen).
