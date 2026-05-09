@@ -43,10 +43,10 @@
 
 ### Client Systems
 
-- [ ] **CLIENT-01**: Client registration handler updated for NeoForge mod bus
-- [ ] **CLIENT-02**: Item model properties / model baking work on NeoForge
-- [ ] **CLIENT-03**: Entity renderers register via NeoForge client APIs
-- [ ] **CLIENT-04**: Particle registration updated for NeoForge
+- [x] **CLIENT-01**: Client registration handler updated for NeoForge mod bus
+- [x] **CLIENT-02**: Item model properties / model baking work on NeoForge
+- [x] **CLIENT-03**: Entity renderers register via NeoForge client APIs
+- [x] **CLIENT-04**: Particle registration updated for NeoForge
 
 ### Cleanup & Validation
 
@@ -95,10 +95,10 @@
 | DGEN-03 | Phase 5 | Complete |
 | DGEN-04 | Phase 5 | Complete |
 | DGEN-05 | Phase 5 | Complete |
-| CLIENT-01 | Phase 6 | Pending |
-| CLIENT-02 | Phase 6 | Pending |
-| CLIENT-03 | Phase 6 | Pending |
-| CLIENT-04 | Phase 6 | Pending |
+| CLIENT-01 | Phase 6 | Complete |
+| CLIENT-02 | Phase 6 | Complete |
+| CLIENT-03 | Phase 6 | Complete |
+| CLIENT-04 | Phase 6 | Complete |
 | CLEAN-01 | Phase 7 | Pending |
 | CLEAN-02 | Phase 7 | Pending |
 | CLEAN-03 | Phase 7 | Pending |
