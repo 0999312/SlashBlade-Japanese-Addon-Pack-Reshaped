@@ -4,7 +4,6 @@ import baguchan.tofucraft.registry.TofuBlocks;
 import baguchan.tofucraft.registry.TofuItems;
 import cn.mmf.slashblade_addon.SlashBladeAddon;
 import cn.mmf.slashblade_addon.compat.SBATofuCraftItems;
-import mods.flammpfeil.slashblade.SlashBlade;
 import mods.flammpfeil.slashblade.data.builtin.SlashBladeBuiltInRegistry;
 import mods.flammpfeil.slashblade.item.SwordType;
 import mods.flammpfeil.slashblade.recipe.RequestDefinition;
@@ -15,19 +14,13 @@ import mods.flammpfeil.slashblade.registry.SlashBladeItems;
 import mods.flammpfeil.slashblade.registry.slashblade.EnchantmentDefinition;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderLookup.RegistryLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -36,9 +29,6 @@ import net.minecraft.world.level.ItemLike;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
-import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
-import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
-
 import java.util.concurrent.CompletableFuture;
 
 public class SlashBladeAddonRecipeProvider extends RecipeProvider implements IConditionBuilder {
@@ -360,7 +350,8 @@ public class SlashBladeAddonRecipeProvider extends RecipeProvider implements ICo
 			Ingredient.of(TofuBlocks.DIAMONDTOFU.get()),
 			RecipeCategory.COMBAT,
 			ResourceLocation.fromNamespaceAndPath(SlashBladeAddon.MODID, "slashblade_tofu_diamond")
-		).save(output, SlashBladeAddon.prefix("tofu_diamond_blade"));
+		).unlocks(getHasName(SlashBladeItems.SLASHBLADE.get()), has(SlashBladeItems.SLASHBLADE.get()))
+		.save(output, SlashBladeAddon.prefix("tofu_diamond_blade"));
 
 		// Tofu Metal blade
 		SlashBladeShapedRecipeBuilder.shaped((ItemLike)SBATofuCraftItems.TOFUMETAL_SLASHBLADE.get())
@@ -429,6 +420,6 @@ public class SlashBladeAddonRecipeProvider extends RecipeProvider implements ICo
 	}
 
 	private Holder<Enchantment> getEnchantmentID(ResourceKey<Enchantment> enchantmentKey) {
-		return ((RegistryLookup)this.lookup.join().lookup(Registries.ENCHANTMENT).orElseThrow()).getOrThrow(enchantmentKey);
+		return this.lookup.join().lookup(Registries.ENCHANTMENT).orElseThrow().getOrThrow(enchantmentKey);
 	}
 }

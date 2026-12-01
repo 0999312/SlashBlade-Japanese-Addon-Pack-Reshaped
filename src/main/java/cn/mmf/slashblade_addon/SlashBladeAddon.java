@@ -15,8 +15,6 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.common.NeoForge;
-
 import org.slf4j.Logger;
 
 @Mod(SlashBladeAddon.MODID)
@@ -26,8 +24,6 @@ public class SlashBladeAddon {
 
     public SlashBladeAddon(IEventBus modBus) {
         modBus.addListener(this::commonSetup);
-        NeoForge.EVENT_BUS.register(this);
-
         modBus.addListener(this::onRegisterRenderers);
 
         SBAEntitiesRegistry.ENTITY_TYPES.register(modBus);

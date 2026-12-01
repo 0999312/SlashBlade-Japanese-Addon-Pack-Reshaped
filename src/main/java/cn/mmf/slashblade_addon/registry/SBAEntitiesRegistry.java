@@ -4,7 +4,6 @@ import cn.mmf.slashblade_addon.SlashBladeAddon;
 import cn.mmf.slashblade_addon.entity.BlisteringSwordsEntity;
 import cn.mmf.slashblade_addon.entity.EntityWaterDrive;
 import cn.mmf.slashblade_addon.entity.GaleSwordsEntity;
-import cn.mmf.slashblade_addon.entity.LightingSwordEntity;
 import cn.mmf.slashblade_addon.entity.SpiralEdgeSwordsEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;

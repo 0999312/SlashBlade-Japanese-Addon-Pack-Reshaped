@@ -1,6 +1,5 @@
 package cn.mmf.slashblade_addon.entity;
 
-import cn.mmf.slashblade_addon.registry.SBAEntitiesRegistry;
 import mods.flammpfeil.slashblade.entity.EntityDrive;
 import mods.flammpfeil.slashblade.entity.Projectile;
 import net.minecraft.world.entity.Entity;

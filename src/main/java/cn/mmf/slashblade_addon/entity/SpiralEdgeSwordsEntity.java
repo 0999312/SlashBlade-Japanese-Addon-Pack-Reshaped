@@ -1,6 +1,5 @@
 package cn.mmf.slashblade_addon.entity;
 
-import cn.mmf.slashblade_addon.registry.SBAEntitiesRegistry;
 import mods.flammpfeil.slashblade.entity.EntityAbstractSummonedSword;
 import mods.flammpfeil.slashblade.entity.Projectile;
 import mods.flammpfeil.slashblade.util.KnockBacks;

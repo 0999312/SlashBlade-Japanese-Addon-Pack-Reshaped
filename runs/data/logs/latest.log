@@ -1,0 +1,41 @@
+[105月2026 01:01:30.252] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--mod, slashblade_addon, --all, --output, D:\minecraft_121_modding\SlashBlade-Japanese-Addon-Pack-Reshaped\src\generated\resources, --existing, D:\minecraft_121_modding\SlashBlade-Japanese-Addon-Pack-Reshaped\src\main\resources, --launchTarget, forgedatadev, --assetIndex, asset-index, --assetsDir, C:\Users\mr099\.gradle\caches\minecraft\assets, --gameDir, ., --fml.fmlVersion, 4.0.42, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.228, --fml.neoFormVersion, 20240808.144430]
+[105月2026 01:01:30.258] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.3+9-LTS
+[105月2026 01:01:30.259] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.3 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[105月2026 01:01:30.343] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgedatadev
+[105月2026 01:01:30.406] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/mr099/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23142!/ Service=ModLauncher Env=CLIENT
+[105月2026 01:01:30.480] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.228.jar" [locator: neoforge devenv provider ([D:\minecraft_121_modding\SlashBlade-Japanese-Addon-Pack-Reshaped\.gradle\repositories\ng_dummy_ng\net\neoforged\neoforge\21.1.228\neoforge-21.1.228.jar])]
+[105月2026 01:01:30.497] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.228.jar" [locator: neoforge devenv provider ([D:\minecraft_121_modding\SlashBlade-Japanese-Addon-Pack-Reshaped\.gradle\repositories\ng_dummy_ng\net\neoforged\neoforge\21.1.228\neoforge-21.1.228.jar])]
+[105月2026 01:01:30.511] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "main" [locator: userdev mods and services, reader: mod manifest]
+[105月2026 01:01:30.527] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.228.jar" [locator: userdev mods and services, reader: mod manifest]
+[105月2026 01:01:30.531] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "SlashBlade_Resharped-2.0.2-1.21.1.jar" [locator: userdev mods and services, reader: mod manifest]
+[105月2026 01:01:30.535] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "mmlib-1.2.14-1.21.1.jar" [locator: userdev mods and services, reader: mod manifest]
+[105月2026 01:01:30.539] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "energyblade-1.0.3-1.21.1.jar" [locator: userdev mods and services, reader: mod manifest]
+[105月2026 01:01:30.543] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tofucraftreload-1.21.1-12.20.3.0.jar" [locator: userdev mods and services, reader: mod manifest]
+[105月2026 01:01:30.547] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "curios-neoforge-9.4.2+1.21.1.jar" [locator: userdev mods and services, reader: mod manifest]
+[105月2026 01:01:30.551] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "jei-1.21.1-neoforge-19.21.0.247.jar" [locator: userdev mods and services, reader: mod manifest]
+[105月2026 01:01:30.610] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.3.jar" [locator: userdev mods and services, reader: mod manifest]
+[105月2026 01:01:30.710] [main/WARN] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Skipping jar. File C:\Users\mr099\.gradle\caches\modules-2\files-2.1\net.fabricmc\fabric-loader\0.16.9\7eaa23079ac1569963e488054db124c7eb984f05\fabric-loader-0.16.9.jar is a Fabric mod and cannot be loaded
+[105月2026 01:01:30.764] [main/WARN] [net.neoforged.jarjar.selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: library:mixinextras.neoforge. Using Mod File: C:\Users\mr099\.gradle\caches\modules-2\files-2.1\io.github.llamalad7\mixinextras-neoforge\0.5.3\a0919957808de97707c5fb4ce073e66aeef3e187\mixinextras-neoforge-0.5.3.jar
+[105月2026 01:01:30.764] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[105月2026 01:01:30.764] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.228.jar" [parent: neoforge-21.1.228.jar, locator: jarinjar, reader: mod manifest]
+[105月2026 01:01:30.767] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Curios API 9.4.2+1.21.1 (curios)
+		HF Blade 1.0.3-1.21.1 (energyblade)
+		Just Enough Items 19.21.0.247 (jei)
+		Minecraft 1.21.1 (minecraft)
+		Mysterious Mountain Lib 1.2.14-1.21.1 (mysterious_mountain_lib)
+		NeoForge 21.1.228 (neoforge)
+		Slash Blade:Resharpened 2.0.2-1.21.1 (slashblade)
+		SlashBlade Japanese Addon Pack: Resharpened 1.2.16 (slashblade_addon)
+		TofuCraftReload 1.21.1-12.20.3.0 (tofucraft)
+[105月2026 01:01:30.797] [main/ERROR] [net.neoforged.fml.loading.ModSorter/LOADING]: Missing or unsupported mandatory dependencies:
+	Mod ID: 'bagus_lib', Requested by: 'tofucraft', Expected range: '[1.21.1-13.25.1,)', Actual version: '[MISSING]'
+[105月2026 01:01:31.131] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgedatadev' with arguments [--gameDir, ., --assetsDir, C:\Users\mr099\.gradle\caches\minecraft\assets, --mod, slashblade_addon, --all, --output, D:\minecraft_121_modding\SlashBlade-Japanese-Addon-Pack-Reshaped\src\generated\resources, --existing, D:\minecraft_121_modding\SlashBlade-Japanese-Addon-Pack-Reshaped\src\main\resources, --assetIndex, asset-index]
+[105月2026 01:01:31.864] [main/INFO] [net.neoforged.neoforge.data.loading.DatagenModLoader/]: Initializing Data Gatherer for mods [slashblade_addon]
+[105月2026 01:01:31.877] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[105月2026 01:01:36.208] [main/FATAL] [net.neoforged.fml.ModLoader/CORE]: Error during pre-loading phase: Mod tofucraft requires bagus_lib 1.21.1-13.25.1 or above
+Currently, bagus_lib is not installed
+

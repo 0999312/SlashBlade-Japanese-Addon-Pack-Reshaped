@@ -1,0 +1,50 @@
+{
+  "type": "slashblade:shaped_blade",
+  "blade": "slashblade_addon:nihilbx",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "type": "slashblade:blade",
+      "items": [
+        "slashblade:slashblade"
+      ],
+      "request": {
+        "kill": 3000,
+        "name": "slashblade_addon:crimsoncherry",
+        "proud_soul": 6500,
+        "refine": 3
+      }
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "S": {
+      "type": "slashblade:blade",
+      "items": [
+        "slashblade:slashblade"
+      ],
+      "request": {}
+    },
+    "U": {
+      "type": "slashblade:blade",
+      "items": [
+        "slashblade:slashblade"
+      ],
+      "request": {
+        "kill": 3000,
+        "name": "slashblade_addon:nihilul",
+        "proud_soul": 6500,
+        "refine": 3
+      }
+    }
+  },
+  "pattern": [
+    "DDD",
+    "CSU",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "slashblade:slashblade"
+  }
+}

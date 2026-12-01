@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "energyblade"
+    }
+  ],
+  "type": "slashblade:shaped_blade",
+  "blade": "slashblade_addon:wanderer_hf",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "type": "slashblade:blade",
+      "items": [
+        "slashblade:slashblade"
+      ],
+      "request": {
+        "name": "slashblade_addon:wanderer"
+      }
+    },
+    "C": {
+      "item": "slashblade:proudsoul_crystal"
+    },
+    "I": {
+      "tag": "c:dusts/redstone"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    }
+  },
+  "pattern": [
+    "  I",
+    "QI ",
+    "BC "
+  ],
+  "result": {
+    "count": 1,
+    "id": "slashblade:slashblade"
+  }
+}

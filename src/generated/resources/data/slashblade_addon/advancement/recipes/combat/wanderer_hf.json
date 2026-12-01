@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "energyblade"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_slashblade": {
+      "conditions": {
+        "items": [
+          {
+            "items": "slashblade:slashblade"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "slashblade_addon:wanderer_hf"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_slashblade"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "slashblade_addon:wanderer_hf"
+    ]
+  }
+}

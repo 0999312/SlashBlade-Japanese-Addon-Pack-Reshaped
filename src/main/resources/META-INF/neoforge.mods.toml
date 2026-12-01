@@ -30,43 +30,43 @@ description='''${mod_description}'''
 # Dependencies
 [[dependencies.${mod_id}]]
     modId="neoforge"
-    mandatory=true
+    type = "required"
     versionRange="${neo_version}"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="minecraft"
-    mandatory=true
+    type = "required"
     # This version range declares a minimum of the current minecraft version up to but not including the next major version
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "slashblade"
-mandatory = true
-versionRange = "[0.7.2,)"
-ordering = "NONE"
-side = "BOTH"
+    modId = "slashblade"
+    type = "required"
+    versionRange = "[0.7.2,)"
+    ordering = "NONE"
+    side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "tofucraft"
-mandatory = false
-versionRange = "[1.21.1-12.20.3.0,)"
-ordering = "NONE"
-side = "BOTH"
+    modId = "tofucraft"
+    type = "optional"
+    versionRange = "[1.21.1-12.20.3.0,)"
+    ordering = "NONE"
+    side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "mmlib"
-mandatory = false
-versionRange = "[1.2.14-1.21.1,)"
-ordering = "NONE"
-side = "BOTH"
+    modId = "mysterious_mountain_lib"
+    type = "optional"
+    versionRange = "[1.2.14-1.21.1,)"
+    ordering = "NONE"
+    side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "energyblade"
-mandatory = false
-versionRange = "[1.0.3-1.21.1,)"
-ordering = "NONE"
-side = "BOTH"
+    modId = "energyblade"
+    type = "optional"
+    versionRange = "[1.0.3-1.21.1,)"
+    ordering = "NONE"
+    side = "BOTH"

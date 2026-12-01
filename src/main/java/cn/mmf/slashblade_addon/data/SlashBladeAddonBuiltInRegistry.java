@@ -1,6 +1,5 @@
 package cn.mmf.slashblade_addon.data;
 
-import cn.mmf.energyblade.Energyblade;
 import cn.mmf.slashblade_addon.SlashBladeAddon;
 import cn.mmf.slashblade_addon.registry.SBASlashArtsRegistry;
 import cn.mmf.slashblade_addon.registry.SBASpecialEffectsRegistry;
@@ -22,8 +21,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.ItemExistsCondition;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -121,7 +118,7 @@ public class SlashBladeAddonBuiltInRegistry {
                      .maxDamage(80).build(), 
                      List.of(new EnchantmentDefinition(getEnchantment(enchantLookup, Enchantments.SMITE), 1))));
     	
-		bootstrap.register(HF_MURASAMA, new SlashBladeDefinition(Energyblade.FORGE_ENERGY_BLADE.get().builtInRegistryHolder().key().location(),
+		bootstrap.register(HF_MURASAMA, new SlashBladeDefinition(ResourceLocation.fromNamespaceAndPath("energyblade", "forge_energy_blade"),
 				SlashBladeAddon.prefix("hf_murasama"),
 				RenderDefinition.Builder.newInstance()
 						.textureName(SlashBladeAddon.prefix("model/murasama/murasama.png"))
@@ -144,7 +141,7 @@ public class SlashBladeAddonBuiltInRegistry {
 						.slashArtsType(SBASlashArtsRegistry.RAPID_BLISTERING_SWORDS.getId()).build(),
 				List.of()));
 		
-		bootstrap.register(WANDERER_HF, new SlashBladeDefinition(Energyblade.FORGE_ENERGY_BLADE.get().builtInRegistryHolder().key().location(),
+		bootstrap.register(WANDERER_HF, new SlashBladeDefinition(ResourceLocation.fromNamespaceAndPath("energyblade", "forge_energy_blade"),
 				SlashBladeAddon.prefix("wanderer_hf"),
 				RenderDefinition.Builder.newInstance()
 						.textureName(SlashBladeAddon.prefix("model/wanderer/wanderer.png"))
@@ -595,9 +592,9 @@ public class SlashBladeAddonBuiltInRegistry {
             )
         );
         
-        addConditions(WANDERER_HF, new ItemExistsCondition(Energyblade.FORGE_ENERGY_BLADE.get().builtInRegistryHolder().key().location()));
+        addConditions(WANDERER_HF, new ItemExistsCondition(ResourceLocation.fromNamespaceAndPath("energyblade", "forge_energy_blade")));
         
-        addConditions(HF_MURASAMA, new ItemExistsCondition(Energyblade.FORGE_ENERGY_BLADE.get().builtInRegistryHolder().key().location()));
+        addConditions(HF_MURASAMA, new ItemExistsCondition(ResourceLocation.fromNamespaceAndPath("energyblade", "forge_energy_blade")));
     }
 
     private static ResourceKey<SlashBladeDefinition> register(String id) {

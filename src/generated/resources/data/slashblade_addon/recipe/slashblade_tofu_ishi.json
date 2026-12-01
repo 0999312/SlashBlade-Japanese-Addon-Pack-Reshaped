@@ -1,0 +1,24 @@
+{
+  "type": "slashblade:shaped_blade",
+  "category": "equipment",
+  "key": {
+    "R": {
+      "tag": "c:strings"
+    },
+    "S": {
+      "item": "tofucraft:tofuishi"
+    },
+    "W": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " SS",
+    "SS ",
+    "WR "
+  ],
+  "result": {
+    "count": 1,
+    "id": "slashblade_addon:slashblade_tofu_ishi"
+  }
+}
